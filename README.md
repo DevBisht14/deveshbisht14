@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Devesh Bisht — Portfolio
 
-## Getting Started
+**Visual Logic: Designing with Intention.**
+Next.js (App Router) · Tailwind CSS 4 · Motion (Framer Motion) · Lucide icons.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build && npm start   # production
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Edit your content (no design code needed)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| What | File |
+| --- | --- |
+| Name, titles, email, phone, location, socials, all section text, skills, tools, education | `src/content/site.ts` |
+| Projects (SafeSafar, Krisha Organic, Graphic Collection, Web Design) and their images | `src/content/projects.ts` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Adding your real images
 
-## Learn More
+Every image is a labelled placeholder showing a suggested path. To replace one:
 
-To learn more about Next.js, take a look at the following resources:
+1. Put the file in `public/` at that path, e.g. `public/work/safesafar/onboarding.jpg`.
+2. In `src/content/projects.ts`, add `src: "/work/safesafar/onboarding.jpg"` to that item.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Project covers work the same way (`cover.src`). The portrait and About placeholders are in
+`src/components/sections/Hero.tsx` and `About.tsx`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Social links
 
-## Deploy on Vercel
+In `src/content/site.ts` → `socials`. Dribbble is marked `placeholder: true` and shows "soon";
+add your URL and set it to `false` when ready.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Structure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+  app/            layout, home page, /work/[slug] project pages, page transition
+  content/        site.ts, projects.ts  ← edit these
+  components/
+    sections/     Hero, About, SelectedWorks, UiUxProjects, GraphicWork,
+                  Skills, Process, Education, Philosophy, Contact
+    motion/       Reveal + LineReveal (scroll and text reveal animations)
+    SiteHeader, SiteFooter, ProjectCard, Shot (image/placeholder), SectionHeader
+```
+
+The contact form opens the visitor's email app with the message filled in (no server needed).
+To use a form service instead (Formspree, Resend…), change `onSubmit` in `Contact.tsx`.
+
+All animations respect the visitor's "reduce motion" setting.
